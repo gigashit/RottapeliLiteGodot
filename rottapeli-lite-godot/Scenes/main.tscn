@@ -1,0 +1,139 @@
+[gd_scene load_steps=14 format=3 uid="uid://c3f3b4fgfoy36"]
+
+[ext_resource type="Script" uid="uid://c6o6bcqqc0p66" path="res://Scripts/player_movement.gd" id="1_jjgbg"]
+[ext_resource type="Texture2D" uid="uid://svpkkoba4t56" path="res://Art/UkkoV1Spritesheet.png" id="2_bo1nx"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_bo1nx"]
+size = Vector2(1024, 192)
+
+[sub_resource type="CanvasTexture" id="CanvasTexture_jjgbg"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_8gbba"]
+size = Vector2(322, 66)
+
+[sub_resource type="CanvasTexture" id="CanvasTexture_bo1nx"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8gbba"]
+atlas = ExtResource("2_bo1nx")
+region = Rect2(1536, 0, 512, 512)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_jjvhh"]
+atlas = ExtResource("2_bo1nx")
+region = Rect2(0, 0, 512, 512)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_kry3j"]
+atlas = ExtResource("2_bo1nx")
+region = Rect2(0, 512, 512, 512)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_21xkr"]
+atlas = ExtResource("2_bo1nx")
+region = Rect2(512, 0, 512, 512)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6bp64"]
+atlas = ExtResource("2_bo1nx")
+region = Rect2(1024, 0, 512, 512)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_344ge"]
+animations = [{
+"frames": [],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_8gbba")
+}],
+"loop": true,
+"name": &"idle_air",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_jjvhh")
+}],
+"loop": true,
+"name": &"idle_ground",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_kry3j")
+}],
+"loop": true,
+"name": &"run_air",
+"speed": 6.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_21xkr")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_6bp64")
+}],
+"loop": true,
+"name": &"run_ground",
+"speed": 6.0
+}]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_jjvhh"]
+radius = 40.0
+height = 128.0
+
+[node name="Main" type="Node2D"]
+
+[node name="Floor" type="StaticBody2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Floor"]
+position = Vector2(0, 96)
+shape = SubResource("RectangleShape2D_bo1nx")
+
+[node name="Sprite2D" type="Sprite2D" parent="Floor"]
+modulate = Color(0, 0.57245344, 0.5569025, 1)
+position = Vector2(0, 96)
+scale = Vector2(1024, 192)
+texture = SubResource("CanvasTexture_jjgbg")
+
+[node name="Platform" type="StaticBody2D" parent="."]
+position = Vector2(-224, -195)
+scale = Vector2(1, 0.43)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Platform"]
+shape = SubResource("RectangleShape2D_8gbba")
+debug_color = Color(0, 0.6215016, 0.5564645, 0.41960785)
+
+[node name="Sprite2D" type="Sprite2D" parent="Platform"]
+modulate = Color(0, 0.49832237, 0.756847, 1)
+scale = Vector2(322, 66)
+texture = SubResource("CanvasTexture_bo1nx")
+
+[node name="Platform2" type="StaticBody2D" parent="."]
+position = Vector2(298, -360)
+scale = Vector2(1, 0.43)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Platform2"]
+shape = SubResource("RectangleShape2D_8gbba")
+debug_color = Color(0, 0.6215016, 0.5564645, 0.41960785)
+
+[node name="Sprite2D" type="Sprite2D" parent="Platform2"]
+modulate = Color(0, 0.49832237, 0.756847, 1)
+scale = Vector2(322, 66)
+texture = SubResource("CanvasTexture_bo1nx")
+
+[node name="PlayerCharacter" type="CharacterBody2D" parent="."]
+position = Vector2(320, -16)
+script = ExtResource("1_jjgbg")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="PlayerCharacter"]
+position = Vector2(0, -68)
+scale = Vector2(0.305, 0.305)
+sprite_frames = SubResource("SpriteFrames_344ge")
+animation = &"idle_ground"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="PlayerCharacter"]
+position = Vector2(0, -64)
+shape = SubResource("CapsuleShape2D_jjvhh")
+
+[node name="Camera2D" type="Camera2D" parent="."]
+position = Vector2(8, -312)
+zoom = Vector2(0.8, 0.8)
